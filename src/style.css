@@ -1,0 +1,412 @@
+:root {
+  --text: #4a5246;
+  --text-h: #1f2a1c;
+  --bg: #f3f1e7;
+  --bg-subtle: #eae6d6;
+  --paper: #faf8f0;
+  --border: #c9c2a6;
+  --border-strong: #1f2a1c;
+  --code-bg: #ece7d4;
+  --accent: #3f6f4f;
+  --accent-bg: #2f5a3d;
+  --accent-soft: #e3ead9;
+  --accent-border: rgba(63, 111, 79, 0.35);
+  --success: #3f6f4f;
+  --danger: #b5483a;
+  --muted: #8a8268;
+  --shadow: rgba(31, 42, 28, 0.12) 4px 4px 0 0;
+
+  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --heading: 'Georgia', 'Iowan Old Style', 'Times New Roman', serif;
+  --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+
+  font: 16px/160% var(--sans);
+  letter-spacing: 0;
+  color-scheme: light dark;
+  color: var(--text);
+  background:
+    radial-gradient(rgba(31, 42, 28, 0.05) 1px, transparent 1px) 0 0 / 18px 18px,
+    var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @media (max-width: 1024px) {
+    font-size: 15px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #b9c2af;
+    --text-h: #ecefe4;
+    --bg: #161a14;
+    --bg-subtle: #1d2218;
+    --paper: #1c2117;
+    --border: #3a4232;
+    --border-strong: #ecefe4;
+    --code-bg: #20251a;
+    --accent: #7caa86;
+    --accent-bg: #6b9a76;
+    --accent-soft: rgba(124, 170, 134, 0.12);
+    --accent-border: rgba(124, 170, 134, 0.35);
+    --social-bg: rgba(42, 49, 35, 0.5);
+    --shadow: rgba(0, 0, 0, 0.5) 4px 4px 0 0;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1, h2 {
+  font-family: var(--heading);
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+h1 {
+  font-size: 42px;
+  letter-spacing: -0.5px;
+  margin: 24px 0;
+
+  @media (max-width: 1024px) {
+    font-size: 30px;
+    margin: 16px 0;
+  }
+}
+
+h2 {
+  font-size: 21px;
+  line-height: 120%;
+  letter-spacing: -0.1px;
+  font-weight: 600;
+  margin: 0 0 16px;
+  font-style: italic;
+
+  @media (max-width: 1024px) {
+    font-size: 18px;
+  }
+}
+
+h3 {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 16px;
+}
+
+h3::before {
+  content: "// ";
+}
+
+p {
+  margin: 0;
+}
+
+#app {
+  width: 1126px;
+  max-width: 100%;
+  margin: 0 auto;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+/* ========================
+   LOGIN
+======================== */
+
+.login-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  padding: 40px 24px;
+}
+
+.login-container h1 {
+  font-size: 26px;
+  letter-spacing: -0.3px;
+  margin: 0 0 6px;
+  font-style: italic;
+}
+
+.login-subtitle {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  margin: 0 0 28px;
+}
+
+#login-form {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: var(--paper);
+  padding: 32px;
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow);
+}
+
+#login-form input {
+  width: 100%;
+  padding: 11px 12px;
+  font-size: 14px;
+  font-family: var(--mono);
+  color: var(--text-h);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+#login-form input::placeholder {
+  color: var(--muted);
+}
+
+#login-form input:focus {
+  border-color: var(--accent);
+}
+
+#login-form button {
+  padding: 11px 14px;
+  font-size: 13px;
+  font-family: var(--mono);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--paper);
+  background: var(--accent-bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 0;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
+  margin-top: 4px;
+}
+
+#login-form button:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow);
+}
+
+.error {
+  font-size: 13px;
+  font-family: var(--mono);
+  color: var(--danger);
+  text-align: center;
+  margin: 0;
+}
+
+.hidden {
+  display: none;
+}
+
+/* ========================
+   PROFILE LAYOUT
+======================== */
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 40px;
+  border-bottom: 2px solid var(--border-strong);
+
+  @media (max-width: 1024px) {
+    padding: 14px 20px;
+  }
+}
+
+.profile-header h1 {
+  font-size: 16px;
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: 0;
+  margin: 0;
+  color: var(--text-h);
+}
+
+#logout-btn {
+  font-size: 11px;
+  font-family: var(--mono);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-h);
+  background: var(--paper);
+  border: 1px solid var(--border-strong);
+  border-radius: 0;
+  padding: 7px 14px;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+#logout-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow);
+}
+
+.profile-main {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto auto;
+  gap: 20px;
+  padding: 20px;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ========================
+   CARDS
+======================== */
+
+.card {
+  padding: 28px 30px;
+  border: 1px solid var(--border-strong);
+  background: var(--paper);
+  position: relative;
+
+  @media (max-width: 1024px) {
+    padding: 22px 20px;
+  }
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  right: -6px;
+  bottom: -6px;
+  border: 1px solid var(--border);
+  z-index: -1;
+
+  @media (max-width: 1024px) {
+    display: none;
+  }
+}
+
+#section-charts {
+  grid-column: 1 / -1;
+}
+
+.card p {
+  font-size: 14px;
+  line-height: 160%;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.card p span {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-right: 4px;
+}
+
+.xp-total {
+  font-size: 36px !important;
+  font-family: var(--heading);
+  font-style: italic;
+  font-weight: 600;
+  color: var(--accent-bg) !important;
+  letter-spacing: -0.5px;
+  margin-bottom: 14px !important;
+}
+
+/* ========================
+   TABLE
+======================== */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+  font-size: 13px;
+  font-family: var(--mono);
+}
+
+th {
+  text-align: left;
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0 0 10px;
+  border-bottom: 1px dashed var(--border);
+}
+
+td {
+  padding: 10px 0;
+  color: var(--text);
+  border-bottom: 1px dashed var(--border);
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+td:last-child, th:last-child {
+  text-align: right;
+  color: var(--text-h);
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+/* ========================
+   CHARTS SECTION
+======================== */
+
+#section-charts .card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+#section-charts h2 {
+  grid-column: 1 / -1;
+}
+
+#chart-line,
+#chart-pie {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* charts */
+.chart-svg { width: 100%; max-width: 600px; display: block; }
+.chart-svg--pie { max-width: 280px; }
+.chart-grid { stroke: var(--border); stroke-width: 0.5; opacity: 0.6; }
+.chart-axis { stroke: var(--border-strong); stroke-width: 1; }
+.chart-label { fill: var(--muted); font-size: 11px; font-family: var(--mono); }
+.chart-dot { cursor: pointer; transition: r 0.15s; fill: var(--accent-bg); }
+.chart-dot:hover { r: 5; }
+.chart-center-label { fill: var(--text-h); font-size: 20px; font-weight: 600; font-style: italic; text-anchor: middle; font-family: var(--heading); }
+.chart-center-sublabel { fill: var(--muted); font-size: 11px; text-anchor: middle; font-family: var(--mono); }
+.chart-legend-label { fill: var(--text); font-size: 12px; font-family: var(--mono); }
